@@ -1,0 +1,4 @@
+node_modules/
+dist/
+public/vendor/ffmpeg/*.wasm
+public/vendor/ffmpeg/*.js

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10131c" />
+  <meta name="description" content="MediaFlow — organize video links and convert authorized audio files to MP3 in your browser." />
+  <title>MediaFlow — Audio Studio</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="MediaFlow home"><span class="brand-mark">♫</span><span>MediaFlow</span></a>
+      <div class="privacy-pill"><span></span> Private browser processing</div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="eyebrow">YOUR PERSONAL AUDIO WORKSPACE</div>
+        <h1>Make audio move<br/><em>at your pace.</em></h1>
+        <p>Collect video links. Convert audio you’re authorized to use. Choose the speed, keep the pitch, and export.</p>
+      </section>
+
+      <nav class="tabs" aria-label="Workspace sections">
+        <button class="tab active" data-tab="links">↗ <span>Link manager</span></button>
+        <button class="tab" data-tab="studio">♫ <span>Audio studio</span></button>
+      </nav>
+
+      <section class="panel active" id="links-panel">
+        <div class="section-heading"><div><div class="eyebrow">01 / COLLECT</div><h2>YouTube link manager</h2></div><span class="count" id="link-count">0 links</span></div>
+        <p class="muted">Save video and playlist references in one place. A YouTube page URL is not an audio file; attach an authorized audio download in Audio Studio to convert it.</p>
+        <label class="field-label" for="link-input">Paste video or playlist URLs</label>
+        <textarea id="link-input" rows="4" placeholder="https://www.youtube.com/watch?v=…&#10;https://www.youtube.com/playlist?list=…"></textarea>
+        <div class="actions"><button class="button primary" id="add-links">Add links <span>＋</span></button><button class="button ghost" id="clear-links">Clear list</button></div>
+        <div class="link-list" id="link-list"><div class="empty-state">Your saved links will appear here.</div></div>
+      </section>
+
+      <section class="panel" id="studio-panel">
+        <div class="section-heading"><div><div class="eyebrow">02 / CONVERT</div><h2>Audio studio</h2></div><span class="engine-status" id="engine-status">Engine not loaded</span></div>
+        <div class="dropzone" id="dropzone"><div class="upload-icon">↑</div><h3>Drop audio files here</h3><p>or choose files from your device</p><label class="button secondary file-button">Choose audio files<input id="file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac,.webm" multiple /></label><small>Files stay in this browser tab. No audio is uploaded.</small></div>
+        <div class="queue-header"><div><div class="eyebrow">PROCESSING QUEUE</div><h3>Your audio files <span id="queue-count">(0)</span></h3></div><button class="text-button" id="clear-queue">Clear queue</button></div>
+        <div class="queue" id="queue"><div class="empty-state">Add audio files to start building your queue.</div></div>
+        <div class="settings-card">
+          <div><div class="eyebrow">EXPORT SETTINGS</div><h3>MP3 output</h3><p class="muted">Each file keeps its own speed setting.</p></div>
+          <div class="setting-row"><label for="bitrate">Bitrate</label><select id="bitrate"><option value="320">320 kbps</option><option value="256">256 kbps</option><option value="192">192 kbps</option><option value="128">128 kbps</option></select></div>
+          <label class="check-row"><input type="checkbox" id="preserve-pitch" checked/><span><b>Preserve original pitch</b><small>Change playback speed without making voices higher or lower.</small></span></label>
+          <div class="actions export-actions"><button class="button primary" id="convert-all" disabled>Convert queue <span>→</span></button><button class="button secondary" id="download-zip" disabled>Download ZIP ↓</button></div>
+          <div class="progress-wrap" id="progress-wrap" hidden><div class="progress-meta"><span id="progress-label">Preparing…</span><span id="progress-value">0%</span></div><div class="progress-track"><div id="progress-bar"></div></div></div>
+          <p class="notice" id="notice">The audio engine loads on demand. The first load downloads the browser-based FFmpeg engine; subsequent visits can use the browser cache.</p>
+        </div>
+        <div class="privacy-note"><span>⌑</span><div><b>Private by design</b><p>Audio is processed locally in your browser using WebAssembly. MediaFlow does not send your audio to a conversion server.</p></div></div>
+      </section>
+      <footer><span>MediaFlow</span><span>Audio processing in your browser · Use only content you have permission to download.</span></footer>
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
